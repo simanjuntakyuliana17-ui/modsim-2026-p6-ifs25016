@@ -23,7 +23,7 @@ import time
 # ═══════════════════════════════════════════════════════════════
 st.set_page_config(
     page_title="MODSIM P6 — V&V Simulator",
-    page_icon="🎓",
+    page_icon="📋",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -362,43 +362,38 @@ def run_reps(n, lo, hi, reps):
 # ═══════════════════════════════════════════════════════════════
 with st.sidebar:
     st.markdown("""
-    <div style='padding: 8px 0 24px'>
-        <div style='display:flex; align-items:center; gap:10px; margin-bottom:6px'>
-            <span style='font-size:1.5rem'>⚙️</span>
-            <span style='font-family:Inter,sans-serif; font-weight:800; font-size:1.25rem; color:#1e293b'>Parameter Simulasi</span>
+    <div style='padding: 8px 0 20px'>
+        <div style='display:flex; align-items:center; gap:10px'>
+            <span style='font-size:1.4rem'>⚙️</span>
+            <span style='font-family:Inter,sans-serif; font-weight:800; font-size:1.2rem; color:#1e293b'>Parameter Simulasi</span>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("<span style='font-family:Inter,sans-serif; font-weight:600; font-size:.9rem; color:#1e293b'>Jumlah Mahasiswa (N)</span>", unsafe_allow_html=True)
+    st.markdown("<span style='font-family:Inter,sans-serif; font-size:.85rem; color:#374151'>Jumlah Mahasiswa (N)</span>", unsafe_allow_html=True)
     n_mhs = st.slider("Jumlah Mahasiswa (N)", 5, 100, 28, label_visibility="collapsed")
 
-    st.markdown("<span style='font-family:Inter,sans-serif; font-weight:600; font-size:.9rem; color:#1e293b'>Distribusi Durasi Pelayanan (menit)</span>", unsafe_allow_html=True)
+    st.markdown("<br><span style='font-family:Inter,sans-serif; font-weight:700; font-size:.9rem; color:#1e293b'>Distribusi Durasi Pelayanan (menit)</span>", unsafe_allow_html=True)
     col_min, col_max = st.columns(2)
     with col_min:
-        st.markdown("<span style='font-family:Inter,sans-serif; font-size:.78rem; color:#64748b'>Min</span>", unsafe_allow_html=True)
-        min_svc = st.number_input("Min", min_value=0.5, max_value=5.0, value=1.5, step=0.5, label_visibility="collapsed")
+        st.markdown("<span style='font-family:Inter,sans-serif; font-size:.82rem; color:#374151'>Min</span>", unsafe_allow_html=True)
+        min_svc = st.number_input("Min", min_value=0.5, max_value=5.0, value=1.0, step=0.5, label_visibility="collapsed")
     with col_max:
-        st.markdown("<span style='font-family:Inter,sans-serif; font-size:.78rem; color:#64748b'>Max</span>", unsafe_allow_html=True)
-        max_svc = st.number_input("Max", min_value=0.5, max_value=9.0, value=2.5, step=0.5, label_visibility="collapsed")
+        st.markdown("<span style='font-family:Inter,sans-serif; font-size:.82rem; color:#374151'>Max</span>", unsafe_allow_html=True)
+        max_svc = st.number_input("Max", min_value=0.5, max_value=9.0, value=3.0, step=0.5, label_visibility="collapsed")
 
-    st.markdown("<span style='font-family:Inter,sans-serif; font-weight:600; font-size:.9rem; color:#1e293b'>Random Seed</span>", unsafe_allow_html=True)
-    rng_seed = st.number_input("Random Seed", 0, 9999, 2026, step=1, label_visibility="collapsed")
+    st.markdown("<span style='font-family:Inter,sans-serif; font-size:.85rem; color:#374151'>Random Seed</span>", unsafe_allow_html=True)
+    rng_seed = st.number_input("Random Seed", 0, 9999, 42, step=1, label_visibility="collapsed")
 
-    st.markdown("<span style='font-family:Inter,sans-serif; font-weight:600; font-size:.9rem; color:#1e293b'>Jumlah Run (Multi-Simulasi)</span>", unsafe_allow_html=True)
-    n_reps = st.slider("Jumlah Run", 100, 3000, 800, 100, label_visibility="collapsed")
+    st.markdown("<span style='font-family:Inter,sans-serif; font-size:.85rem; color:#374151'>Jumlah Run (Multi-Simulasi)</span>", unsafe_allow_html=True)
+    n_reps = st.slider("Jumlah Run", 100, 3000, 500, 100, label_visibility="collapsed")
 
     if min_svc >= max_svc:
         st.error("⚠️ Durasi min harus lebih kecil dari durasi maks!")
         st.stop()
 
-    st.divider()
-    st.markdown("### 🔬 Parameter Analisis")
-    n_trace   = st.slider("Mahasiswa di Gantt", 3, min(30, n_mhs), min(10, n_mhs))
-
-    st.divider()
-    st.markdown("### 📊 Sensitivity")
-    sens_steps = st.slider("Jumlah Skenario Sensitivitas", 3, 7, 5)
+    n_trace = min(10, n_mhs)
+    sens_steps = 5
 
     st.divider()
     run_clicked = st.button("▶  Jalankan Simulasi", use_container_width=True)
