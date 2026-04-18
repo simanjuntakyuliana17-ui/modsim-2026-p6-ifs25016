@@ -33,135 +33,160 @@ st.set_page_config(
 # ═══════════════════════════════════════════════════════════════
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
 
 /* ── Root ───────────────────────────────────────────────── */
 :root {
-    --bg:       #f4f6fb;
+    --bg:       #f8fafc;
     --surface:  #ffffff;
-    --surface2: #f0f4ff;
-    --border:   #dde3f0;
-    --accent1:  #2563eb;
-    --accent2:  #d97706;
-    --accent3:  #059669;
-    --danger:   #dc2626;
+    --surface2: #f1f5f9;
+    --border:   #e2e8f0;
+    --accent1:  #3b5bdb;
+    --accent2:  #f03e3e;
+    --accent3:  #2f9e44;
     --text:     #1e293b;
     --muted:    #64748b;
-    --glow:     rgba(37,99,235,0.08);
+    --glow:     rgba(59,91,219,0.08);
 }
 
 /* ── App background ─────────────────────────────────────── */
 .stApp {
-    background: var(--bg);
-    background-image:
-        radial-gradient(ellipse at 20% 10%, rgba(37,99,235,0.05) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 90%, rgba(217,119,6,0.04) 0%, transparent 60%);
+    background: var(--bg) !important;
+    font-family: 'Inter', sans-serif !important;
 }
 
 /* ── Sidebar ─────────────────────────────────────────────── */
 section[data-testid="stSidebar"] {
-    background: var(--surface) !important;
-    border-right: 1px solid var(--border);
-    box-shadow: 2px 0 12px rgba(37,99,235,0.05);
+    background: #ffffff !important;
+    border-right: 1px solid var(--border) !important;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.04) !important;
 }
-section[data-testid="stSidebar"] * { color: var(--text) !important; }
-section[data-testid="stSidebar"] .stSlider > div > div > div {
-    background: var(--accent1) !important;
+section[data-testid="stSidebar"] * { color: var(--text) !important; font-family: 'Inter', sans-serif !important; }
+section[data-testid="stSidebar"] .stSlider > div > div > div[role="slider"] {
+    background: var(--accent2) !important;
+    border: none !important;
+}
+section[data-testid="stSidebar"] .stSlider [data-baseweb="slider"] [data-testid="stSliderThumb"] {
+    background: var(--accent2) !important;
+}
+
+/* Sidebar run button */
+section[data-testid="stSidebar"] .stButton > button {
+    background: var(--accent2) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    padding: 14px !important;
+    width: 100% !important;
+    letter-spacing: 0.02em !important;
+    box-shadow: 0 4px 12px rgba(240,62,62,0.3) !important;
+    transition: all .2s !important;
+}
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background: #c92a2a !important;
+    box-shadow: 0 6px 20px rgba(240,62,62,0.4) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ── Main run button ─────────────────────────────────────── */
+.stButton > button[kind="primary"] {
+    background: var(--accent2) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    box-shadow: 0 4px 14px rgba(240,62,62,0.3) !important;
 }
 
 /* ── Metric cards ────────────────────────────────────────── */
 div[data-testid="metric-container"] {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 20px;
-    box-shadow: 0 2px 12px var(--glow);
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     transition: transform .2s, box-shadow .2s;
 }
 div[data-testid="metric-container"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 24px var(--glow);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
 }
 div[data-testid="metric-container"] label {
     color: var(--muted) !important;
-    font-size: 0.75rem !important;
+    font-size: 0.72rem !important;
     text-transform: uppercase;
-    letter-spacing: .08em;
+    letter-spacing: .1em;
+    font-family: 'Inter', sans-serif !important;
 }
 div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-    color: var(--accent1) !important;
+    color: var(--text) !important;
     font-family: 'Space Mono', monospace !important;
-    font-size: 1.6rem !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
 }
 div[data-testid="metric-container"] div[data-testid="stMetricDelta"] {
-    font-size: 0.8rem !important;
+    font-size: 0.78rem !important;
 }
 
 /* ── Tabs ────────────────────────────────────────────────── */
 .stTabs [data-baseweb="tab-list"] {
-    background: var(--surface2);
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    gap: 4px; padding: 4px;
+    background: transparent;
+    border-bottom: 2px solid var(--border);
+    gap: 0; padding: 0;
+    border-radius: 0;
+    border: none;
+    border-bottom: 2px solid var(--border) !important;
 }
 .stTabs [data-baseweb="tab"] {
     background: transparent !important;
     color: var(--muted) !important;
-    border-radius: 8px !important;
-    font-family: 'DM Sans', sans-serif !important;
-    font-size: 0.82rem !important;
-    padding: 6px 14px !important;
+    border-radius: 0 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    padding: 10px 18px !important;
     border: none !important;
+    border-bottom: 2px solid transparent !important;
     transition: all .2s !important;
 }
 .stTabs [aria-selected="true"] {
-    background: var(--accent1) !important;
-    color: white !important;
-    font-weight: 600 !important;
+    background: transparent !important;
+    color: var(--accent1) !important;
+    font-weight: 700 !important;
+    border-bottom: 2px solid var(--accent2) !important;
 }
 
 /* ── Tables / Dataframes ─────────────────────────────────── */
-.stDataFrame { border-radius: 10px; overflow: hidden; }
+.stDataFrame { border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
 
 /* ── Alert / Info boxes ──────────────────────────────────── */
-.stAlert { border-radius: 10px; border-left-width: 3px; }
+.stAlert { border-radius: 10px; border-left-width: 4px; font-family: 'Inter', sans-serif !important; }
 div[data-testid="stSuccessMessage"] {
-    background: rgba(5,150,105,0.07) !important;
-    border-color: #059669 !important;
-    color: #065f46 !important;
+    background: rgba(47,158,68,0.06) !important;
+    border-color: var(--accent3) !important;
+    color: #1a5c2a !important;
 }
 div[data-testid="stInfoMessage"] {
-    background: rgba(37,99,235,0.07) !important;
+    background: rgba(59,91,219,0.06) !important;
     border-color: var(--accent1) !important;
-    color: #1e40af !important;
+    color: #1e3a8a !important;
 }
 div[data-testid="stWarningMessage"] {
-    background: rgba(217,119,6,0.07) !important;
+    background: rgba(240,62,62,0.06) !important;
     border-color: var(--accent2) !important;
-    color: #92400e !important;
+    color: #7f1d1d !important;
 }
 
 /* ── Expander ────────────────────────────────────────────── */
 details {
     background: var(--surface) !important;
     border: 1px solid var(--border) !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
 }
-details summary { color: var(--text) !important; font-family: 'DM Sans', sans-serif !important; }
-
-/* ── Sliders ─────────────────────────────────────────────── */
-.stSlider [data-baseweb="slider"] div[role="slider"] {
-    background: var(--accent1) !important;
-    border: 2px solid var(--accent2) !important;
-}
-
-/* ── Selectbox ───────────────────────────────────────────── */
-.stSelectbox > div > div {
-    background: var(--surface2) !important;
-    border-color: var(--border) !important;
-    color: var(--text) !important;
-    border-radius: 8px !important;
-}
+details summary { color: var(--text) !important; font-family: 'Inter', sans-serif !important; font-weight: 500 !important; }
 
 /* ── Number input ────────────────────────────────────────── */
 .stNumberInput input {
@@ -169,87 +194,89 @@ details summary { color: var(--text) !important; font-family: 'DM Sans', sans-se
     border-color: var(--border) !important;
     color: var(--text) !important;
     border-radius: 8px !important;
+    font-family: 'Inter', sans-serif !important;
 }
 
 /* ── Divider ─────────────────────────────────────────────── */
-hr { border-color: var(--border) !important; }
+hr { border-color: var(--border) !important; margin: 20px 0 !important; }
 
 /* ── Scrollbar ───────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent1); }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
 /* ── Custom badges ───────────────────────────────────────── */
-.badge-ok   {
+.badge-ok {
     display:inline-block;
-    background:rgba(5,150,105,.1);
-    color:#065f46;
-    border:1px solid #059669;
-    border-radius:999px;
-    padding:2px 10px;
-    font-size:.75rem;
-    font-family:'Space Mono',monospace;
+    background:rgba(47,158,68,.1);
+    color:#1a5c2a;
+    border:1px solid #2f9e44;
+    border-radius:6px;
+    padding:3px 12px;
+    font-size:.73rem;
+    font-family:'Inter',sans-serif;
     font-weight:700;
+    letter-spacing:.04em;
 }
 .badge-fail {
     display:inline-block;
-    background:rgba(220,38,38,.1);
+    background:rgba(240,62,62,.1);
     color:#7f1d1d;
-    border:1px solid #dc2626;
-    border-radius:999px;
-    padding:2px 10px;
-    font-size:.75rem;
-    font-family:'Space Mono',monospace;
+    border:1px solid #f03e3e;
+    border-radius:6px;
+    padding:3px 12px;
+    font-size:.73rem;
+    font-family:'Inter',sans-serif;
     font-weight:700;
 }
 .badge-info {
     display:inline-block;
-    background:rgba(37,99,235,.1);
-    color:#1e40af;
+    background:rgba(59,91,219,.1);
+    color:#1e3a8a;
     border:1px solid var(--accent1);
-    border-radius:999px;
-    padding:2px 10px;
-    font-size:.75rem;
-    font-family:'Space Mono',monospace;
+    border-radius:6px;
+    padding:3px 12px;
+    font-size:.73rem;
+    font-family:'Inter',sans-serif;
 }
 
 /* ── Section headers ─────────────────────────────────────── */
 .section-header {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 1.6rem;
-    background: linear-gradient(90deg, #2563eb, #3b82f6, #d97706);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--accent1);
     margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 .section-sub {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.83rem;
     color: #64748b;
     margin-top: 2px;
-    font-style: italic;
 }
 .section-wrapper {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--accent1);
+    border-left: 4px solid var(--accent1);
     border-radius: 12px;
     padding: 20px 24px;
     margin: 12px 0;
-    box-shadow: 0 1px 6px var(--glow);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
 }
 .kv-row {
     display:flex;
     justify-content:space-between;
-    padding:7px 0;
+    padding:8px 0;
     border-bottom:1px solid var(--border);
-    font-family:'DM Sans',sans-serif;
+    font-family:'Inter',sans-serif;
 }
 .kv-row:last-child { border-bottom:none; }
-.kv-key { color: var(--muted); font-size:.85rem; }
-.kv-val { color: var(--text); font-weight:600; font-family:'Space Mono',monospace; font-size:.85rem; }
+.kv-key { color: var(--muted); font-size:.84rem; }
+.kv-val { color: var(--text); font-weight:600; font-family:'Space Mono',monospace; font-size:.84rem; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -280,16 +307,16 @@ def set_light_theme():
 set_light_theme()
 
 C = {
-    "blue":   "#2563eb",
-    "sky":    "#3b82f6",
-    "amber":  "#d97706",
-    "green":  "#059669",
-    "red":    "#dc2626",
-    "purple": "#7c3aed",
-    "pink":   "#db2777",
+    "blue":   "#3b5bdb",
+    "sky":    "#4c6ef5",
+    "amber":  "#f03e3e",
+    "green":  "#2f9e44",
+    "red":    "#f03e3e",
+    "purple": "#7048e8",
+    "pink":   "#e64980",
     "muted":  "#64748b",
-    "surf":   "#f0f4ff",
-    "border": "#dde3f0",
+    "surf":   "#f1f5f9",
+    "border": "#e2e8f0",
     "text":   "#1e293b",
 }
 
@@ -335,18 +362,31 @@ def run_reps(n, lo, hi, reps):
 # ═══════════════════════════════════════════════════════════════
 with st.sidebar:
     st.markdown("""
-    <div style='text-align:center; padding: 12px 0 20px'>
-        <div style='font-family:Syne,sans-serif; font-weight:800; font-size:1.2rem; color:#2563eb'>MODSIM P6</div>
-        <div style='font-family:DM Sans,sans-serif; font-size:.75rem; color:#64748b; margin-top:2px'>Verification & Validation</div>
-        <div style='font-family:DM Sans,sans-serif; font-size:.7rem; color:#94a3b8; margin-top:1px'>Institut Teknologi Del · 2026</div>
+    <div style='padding: 8px 0 24px'>
+        <div style='display:flex; align-items:center; gap:10px; margin-bottom:6px'>
+            <span style='font-size:1.5rem'>⚙️</span>
+            <span style='font-family:Inter,sans-serif; font-weight:800; font-size:1.25rem; color:#1e293b'>Parameter Simulasi</span>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### ⚙️ Parameter Utama")
-    n_mhs    = st.slider("Jumlah Mahasiswa (N)",       1,  60,  30)
-    min_svc  = st.slider("Durasi Minimum (menit)",  0.5, 5.0, 1.0, 0.5)
-    max_svc  = st.slider("Durasi Maksimum (menit)", 0.5, 9.0, 3.0, 0.5)
-    rng_seed = st.number_input("Random Seed", 0, 9999, 42, step=1)
+    st.markdown("<span style='font-family:Inter,sans-serif; font-weight:600; font-size:.9rem; color:#1e293b'>Jumlah Mahasiswa (N)</span>", unsafe_allow_html=True)
+    n_mhs = st.slider("Jumlah Mahasiswa (N)", 5, 100, 28, label_visibility="collapsed")
+
+    st.markdown("<span style='font-family:Inter,sans-serif; font-weight:600; font-size:.9rem; color:#1e293b'>Distribusi Durasi Pelayanan (menit)</span>", unsafe_allow_html=True)
+    col_min, col_max = st.columns(2)
+    with col_min:
+        st.markdown("<span style='font-family:Inter,sans-serif; font-size:.78rem; color:#64748b'>Min</span>", unsafe_allow_html=True)
+        min_svc = st.number_input("Min", min_value=0.5, max_value=5.0, value=1.5, step=0.5, label_visibility="collapsed")
+    with col_max:
+        st.markdown("<span style='font-family:Inter,sans-serif; font-size:.78rem; color:#64748b'>Max</span>", unsafe_allow_html=True)
+        max_svc = st.number_input("Max", min_value=0.5, max_value=9.0, value=2.5, step=0.5, label_visibility="collapsed")
+
+    st.markdown("<span style='font-family:Inter,sans-serif; font-weight:600; font-size:.9rem; color:#1e293b'>Random Seed</span>", unsafe_allow_html=True)
+    rng_seed = st.number_input("Random Seed", 0, 9999, 2026, step=1, label_visibility="collapsed")
+
+    st.markdown("<span style='font-family:Inter,sans-serif; font-weight:600; font-size:.9rem; color:#1e293b'>Jumlah Run (Multi-Simulasi)</span>", unsafe_allow_html=True)
+    n_reps = st.slider("Jumlah Run", 100, 3000, 800, 100, label_visibility="collapsed")
 
     if min_svc >= max_svc:
         st.error("⚠️ Durasi min harus lebih kecil dari durasi maks!")
@@ -354,54 +394,37 @@ with st.sidebar:
 
     st.divider()
     st.markdown("### 🔬 Parameter Analisis")
-    n_reps    = st.slider("Jumlah Replikasi",  100, 3000, 800, 100)
-    n_trace   = st.slider("Mahasiswa di Gantt",   3, min(30, n_mhs), min(10, n_mhs))
+    n_trace   = st.slider("Mahasiswa di Gantt", 3, min(30, n_mhs), min(10, n_mhs))
 
     st.divider()
     st.markdown("### 📊 Sensitivity")
     sens_steps = st.slider("Jumlah Skenario Sensitivitas", 3, 7, 5)
 
     st.divider()
-    st.markdown("""
-    <div style='font-family:DM Sans,sans-serif; font-size:.72rem; color:#64748b; line-height:1.6'>
-    <b style='color:#475569'>Studi Kasus</b><br>
-    Pembagian lembar jawaban ujian melalui antrian single-server FIFO.<br><br>
-    <b style='color:#475569'>Distribusi Layanan</b><br>
-    Uniform(min, maks) menit per mahasiswa.
-    </div>
-    """, unsafe_allow_html=True)
+    run_clicked = st.button("▶  Jalankan Simulasi", use_container_width=True)
 
 # ═══════════════════════════════════════════════════════════════
 # HEADER
 # ═══════════════════════════════════════════════════════════════
 st.markdown("""
-<div style='padding: 36px 0 24px'>
-    <div style='font-family:DM Sans,sans-serif; font-size:.8rem; color:#d97706; font-weight:600;
-                text-transform:uppercase; letter-spacing:.12em; margin-bottom:8px'>
-        [11S1221] Pemodelan dan Simulasi
+<div style='padding: 48px 0 32px; text-align: center'>
+    <div style='display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:10px'>
+        <span style='font-size:2.2rem'>📋</span>
+        <h1 style='font-family:Inter,sans-serif; font-weight:800; font-size:2.4rem;
+                   color:#1e293b; margin:0; letter-spacing:-0.02em'>
+            Simulasi Pembagian Lembar Jawaban Ujian
+        </h1>
     </div>
-    <h1 class='section-header' style='font-size:2.4rem'>
-        Modul Praktikum 6 — Verification &amp; Validation
-    </h1>
-    <p style='font-family:DM Sans,sans-serif; color:#64748b; font-size:.95rem; margin-top:8px'>
-        Studi Kasus: <b style='color:#374151'>Pembagian Lembar Jawaban Ujian</b> ·
-        Discrete Event Simulation (DES) · Single-Server FIFO Queue
+    <p style='font-family:Inter,sans-serif; color:#64748b; font-size:.95rem; margin:0'>
+        Praktikum 6 — Pemodelan &amp; Simulasi | Verifikasi &amp; Validasi Model
     </p>
+    <div style='width:60px; height:2px; background:#e2e8f0; margin:20px auto 0'></div>
 </div>
 """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
-# TOMBOL JALANKAN SIMULASI
+# TOMBOL JALANKAN SIMULASI (ada di sidebar)
 # ═══════════════════════════════════════════════════════════════
-st.markdown("<br>", unsafe_allow_html=True)
-
-col_btn_l, col_btn_c, col_btn_r = st.columns([1, 2, 1])
-with col_btn_c:
-    run_clicked = st.button(
-        "▶  Jalankan Simulasi",
-        use_container_width=True,
-        type="primary",
-    )
 
 # Simpan state simulasi agar hasil tidak hilang saat slider berubah
 if run_clicked:
@@ -420,9 +443,10 @@ sim_done = st.session_state.get("sim_done", False)
 
 if not sim_done:
     st.markdown("""
-    <div style='text-align:center; padding: 48px 0; color:#64748b;
-                font-family:DM Sans,sans-serif; font-size:.95rem'>
-        ⚙️ Atur parameter di sidebar, lalu klik <b>Jalankan Simulasi</b> untuk memulai.
+    <div style='text-align:center; padding: 80px 0; color:#94a3b8;
+                font-family:Inter,sans-serif; font-size:.95rem'>
+        <div style='font-size:2.5rem; margin-bottom:16px'>📋</div>
+        Atur parameter di sidebar, lalu klik <b style='color:#64748b'>▶ Jalankan Simulasi</b> untuk memulai.
     </div>
     """, unsafe_allow_html=True)
     st.stop()
